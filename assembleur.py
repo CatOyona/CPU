@@ -1,3 +1,6 @@
+import glob
+from pathlib import Path
+
 dictionaire = {'UAL' : ['ADD', 'SUB', 'AND', 'OR', 'XOR', 'SL', 'SR', 'ADDi', 'SUBi'], 'MEM' : ['LD',  'ST'], 'CTRL' : ['JMP', 'JEQU', 'JNEQ','JSUP', 'JINF', 'CALL','RET']}
 equivalence_type = [['UAL', '00'],['MEM', '01'],['CTRL', '11']]
 equivalence_ope = [['ADD', '000'], ['ADDi', '000'], ['SUB', '001'], ['SUBi', '001'],['AND', '010'], ['OR', '011'], ['XOR', '100'], ['SL', '101'], ['SR', '110'], ['LD', '000'], ['ST', '001'], ['JMP', '000'], ['JEQU', '001'], ['JNEQ', '010'], ['JSUP', '011'], ['JINF', '100'], ['CALL', '101'], ['RET', '110']]
@@ -185,10 +188,7 @@ def traduire(fichier_entree, fichier_sortie):
     final = convertir_nombre_immediat(chaine_decompose, registre)
     ecrire(final, fichier_sortie)
 
+fichiers = list(Path(".").glob("*.asm"))
 
-traduire("test1.asm", "resultat1.txt")
-traduire("test2.asm", "resultat2.txt")
-traduire("test3.asm", "resultat3.txt")
-traduire("test4.asm", "resultat4.txt")
-traduire("test5.asm", "resultat5.txt")
-traduire("test6.asm", "resultat6.txt")
+for fichier in fichiers:
+    traduire(fichier, f"resultat_{fichier.stem}.txt")
